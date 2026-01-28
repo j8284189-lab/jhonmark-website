@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JOHN MARK BAGAN • Professional Services</title>
+  <style>
+    /* ====== THEME ====== */
+    :root{
+      --bg: #0f1226;
+      --bg-soft: #15183a;
+      --card: #1a1f4a;
+      --text: #e9ecff;
+      --muted: #b5b9e3;
+      --primary: #7c5cff;   /* Violet */
+      --primary-2: #00d4ff; /* Aqua */
+      --accent: #ff6f61;    /* Coral */
+      --glow: 0 10px 25px rgba(124,92,255,.35);
+      --radius: 14px;
+      --border: 1px solid rgba(255,255,255,.08);
+    }
+
+    /* ====== RESET ====== */
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(124,92,255,.15), transparent 60%),
+        radial-gradient(1000px 500px at 110% 20%, rgba(0,212,255,.15), transparent 50%),
+        linear-gradient(180deg, #0b0e22, #0f1226 30%, #0f1226 100%);
+      min-height: 100svh;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display:block; }
+
+    /* ====== LAYOUT: NAV ====== */
+    .container { width: min(1160px, 92%); margin-inline: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(10, 12, 30, .6); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand {
+      display:flex; align-items:center; gap:.8rem; font-weight:800; letter-spacing:.5px;
+    }
+    .brand-badge{
+      width: 40px; height: 40px; border-radius: 50%;
+      background: conic-gradient(from 210deg, var(--primary), var(--primary-2), var(--accent), var(--primary));
+      box-shadow: var(--glow);
+      display:grid; place-items:center; color:#0b0e22; font-weight:900;
+    }
+    .brand-name{
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-2) 50%, var(--accent) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      text-transform: uppercase;
+    }
+    nav ul { list-style:none; display:flex; gap: 18px; padding:0; margin:0; }
+    nav a {
+      padding: 8px 12px; border-radius: 999px; color: var(--muted); font-weight: 600;
+      transition: .2s ease;
+    }
+    nav a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+
+    /* ====== HERO ====== */
+    .hero{
+      padding: 64px 0 32px;
+      display:grid; gap: 24px;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3.6vw, 32px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      position: relative; overflow: hidden; isolation: isolate;
+    }
+    .hero-card::after{
+      content:"";
+      position:absolute; inset: -30% -20% auto auto; height: 260px; width: 260px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(124,92,255,.6), transparent 60%);
+      filter: blur(10px); z-index:-1;
+    }
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:.5rem;
+      color: var(--muted); font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      font-size: .8rem;
+      background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+      padding: 6px 10px; border-radius: 999px;
+    }
+    .title{
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin: 10px 0 8px;
+      background: linear-gradient(90deg, #ffffff, #d8dbff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-weight: 900;
+    }
+    .subtitle{ color: var(--muted); max-width: 70ch; }
+
+    .cta-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 18px; }
+    .btn{
+      padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12);
+      font-weight: 700; letter-spacing:.3px; cursor:pointer; display:inline-flex; gap:8px; align-items:center;
+      transition: .2s ease; background: rgba(255,255,255,.08); color: var(--text);
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.12); }
+    .btn-primary{
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      border-color: transparent; color: #0b0e22; box-shadow: var(--glow);
+    }
+    .btn-primary:hover{ filter: saturate(110%); }
+
+    /* ====== SECTIONS ====== */
+    section { padding: 36px 0; }
+    .section-title{
+      font-size: clamp(1.3rem, 3.2vw, 2rem);
+      margin: 0 0 16px; font-weight: 800;
+      background: linear-gradient(90deg, #fff, #dfe2ff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .section-sub{ color: var(--muted); margin: 0 0 18px; }
+
+    /* ====== GRID & CARDS ====== */
+    .grid{
+      display:grid; gap: 16px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .card{
+      grid-column: span 12;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: .2s ease;
+    }
+    .card:hover{ transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+    .service{
+      display:flex; gap: 16px; align-items:center;
+    }
+    .service img{
+      width: 64px; height: 64px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(124,92,255,.25), rgba(0,212,255,.25));
+      padding: 6px;
+    }
+    .service h3{ margin: 0; font-size: 1.05rem; }
+    .service p{ margin: 4px 0 0; color: var(--muted); }
+    .card .actions{ margin-top: 12px; }
+
+    @media (min-width: 720px){
+      .card.span-4{ grid-column: span 4; }
+    }
+
+    /* ====== QUOTES & TESTIMONIAL CARDS ====== */
+    .quote{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-style: italic;
+      position: relative;
+    }
+    .quote::before{
+      content: "“";
+      position: absolute; left: 12px; top: -12px;
+      font-size: 48px; color: rgba(255,255,255,.12);
+      font-weight: 900;
+    }
+    .testimonial{
+      display:flex; gap:12px; align-items:flex-start;
+    }
+    .avatar{
+      width:44px; height:44px; border-radius:50%;
+      background: linear-gradient(135deg, rgba(124,92,255,.45), rgba(0,212,255,.45));
+      flex: 0 0 auto;
+      display:grid; place-items:center; color:#0b0e22; font-weight:900;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .t-name{ margin:0; font-weight:800; }
+    .t-role{ margin:2px 0 6px; color: var(--muted); font-size:.9rem; }
+    .t-quote{ margin:0; color: #e9ecff; }
+
+    /* ====== CONTACT & FOOTER ====== */
+    .contact-box{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .contact-item{
+      display:flex; align-items:center; gap:10px;
+      color: var(--text);
+    }
+    .contact-item a{
+      color: #7ad6ff; text-decoration: underline dotted;
+    }
+    footer{
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 18px 0 28px; margin-top: 16px; text-align:center;
+    }
+
+    /* ====== UTIL ====== */
+    .mt-8{ margin-top: 8px; }
+    .mt-16{ margin-top: 16px; }
+    .mt-24{ margin-top: 24px; }
+    .center { text-align:center; }
+    .pill {
+      display:inline-flex; padding: 6px 10px;
+      background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+      color: var(--muted); border-radius: 999px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAV / HEADER ====== -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">JM</div>
+        <div class="brand-name">JHON MARK BAGAN</div>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li>#home#Home</a></li>
+          <li>#services#Services</a></li>
+          <li>#contact#Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== HERO / HOME ====== -->
+  <main id="home" class="container hero">
+    <section class="hero-card">
+      <span class="eyebrow">Professional Services Tailored for You</span>
+      <h1 class="title">Hi, I’m <span style="white-space:nowrap;">JHON MARK BAGAN</span> — I provide high‑quality solutions to meet your needs and help you succeed.</h1>
+      <p class="subtitle">
+        From modern web builds to brand assets and search visibility, I deliver results with clean design and performance in mind.
+      </p>
+      <div class="cta-row">
+        #servicesExplore Services</a>
+        #contactGet in Touch</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== ABOUT & MINISTRY ====== -->
+  <section id="about" class="container">
+    <h2 class="section-title">About & Ministry</h2>
+    <p class="section-sub">
+      I am a follower of <strong>Jesus Christ</strong>, passionate about serving, learning, and helping students know Him more.
+    </p>
+
+    <div class="grid">
+      <article class="card" style="grid-column: span 12;">
+        <h3 style="margin:0 0 8px;">Student Life</h3>
+        <p class="mt-8">
+          I study at <strong>Holy Child Central Colleges</strong> as a <strong>BSIT student (1st year)</strong>.
+          I love building projects, learning web technologies, and using tech to serve others.
+        </p>
+      </article>
+
+      <article class="card mt-16" style="grid-column: span 12;">
+        <h3 style="margin:0 0 8px;">Ministry</h3>
+        <p class="mt-8">
+          I’m helping students follow Jesus, and I also serve at <strong>Jesus Touch Ministries</strong> in
+          <strong>Norala, South Cotabato</strong>. If you want to connect, pray, or collaborate on faith-based tech projects,
+          feel free to reach out!
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== SERVICES ====== -->
+  <section id="services" class="container">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">I provide high-quality solutions to meet your needs and help you succeed.</p>
+
+    <div class="grid">
+      <!-- Service 1 -->
+      <article class="card span-4">
+        <div class="service">
+          https://via.placeholder.com/100
+          <div>
+            <h3>Web Development</h3>
+            <p>Build responsive and modern websites for your business.</p>
+          </div>
+        </div>
+        <div class="actions">
+          #contactLearn More</a>
+        </div>
+      </article>
+
+      <!-- Service 2 -->
+      <article class="card span-4">
+        <div class="service">
+          https://via.placeholder.com/100
+          <div>
+            <h3>Graphic Design</h3>
+            <p>Create stunning visuals and branding materials.</p>
+          </div>
+        </div>
+        <div class="actions">
+          #contactLearn More</a>
+        </div>
+      </article>
+
+      <!-- Service 3 -->
+      <article class="card span-4">
+        <div class="service">
+          https://via.placeholder.com/100
+          <div>
+            <h3>SEO Optimization</h3>
+            <p>Improve your website ranking and visibility online.</p>
+          </div>
+        </div>
+        <div class="actions">
+          #contactLearn More</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section class="container">
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div class="grid">
+      <blockquote class="quote" style="grid-column: span 12;">
+        “Amazing service! Highly recommend.”
+      </blockquote>
+      <blockquote class="quote mt-16" style="grid-column: span 12;">
+        “Professional and reliable every time.”
+      </blockquote>
+    </div>
+
+    <!-- === Student Testimonials === -->
+    <h3 class="section-title" style="margin-top:24px;">Student Testimonials</h3>
+    <div class="grid">
+      <!-- Student 1 -->
+      <article class="card span-4">
+        <div class="testimonial">
+          <div class="avatar">A</div>
+          <div>
+            <p class="t-name">Alyssa P.</p>
+            <p class="t-role">BSIT 1st Year, HCCC</p>
+            <p class="t-quote">“Kuya Jhon guided me step‑by‑step with front‑end basics and helped me deploy my first page. Sobrang patient!”</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Student 2 -->
+      <article class="card span-4">
+        <div class="testimonial">
+          <div class="avatar">M</div>
+          <div>
+            <p class="t-name">Mark Daniel R.</p>
+            <p class="t-role">BSCS 2nd Year</p>
+            <p class="t-quote">“Clear explanations on responsive design and CSS layouts. Nakakaproud yung result ng project namin.”</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Student 3 -->
+      <article class="card span-4">
+        <div class="testimonial">
+          <div class="avatar">J</div>
+          <div>
+            <p class="t-name">Jessa Mae C.</p>
+            <p class="t-role">IT Freshman</p>
+            <p class="t-quote">“Not only technical help, but also encouragement to honor God through our skills. Thank you, Kuya!”</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Student 4 -->
+      <article class="card span-4">
+        <div class="testimonial">
+          <div class="avatar">R</div>
+          <div>
+            <p class="t-name">Raven S.</p>
+            <p class="t-role">BSIT 1st Year, HCCC</p>
+            <p class="t-quote">“Tinuruan niya ako ng basic SEO at performance tips. Tumaas ang score ng site ko sa Lighthouse!”</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Student 5 -->
+      <article class="card span-4">
+        <div class="testimonial">
+          <div class="avatar">K</div>
+          <div>
+            <p class="t-name">Kristine Joy L.</p>
+            <p class="t-role">Multimedia Student</p>
+            <p class="t-quote">“Hands‑on feedback sa designs ko—colors, spacing, typography. Gumanda ang portfolio ko.”</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Student 6 -->
+      <article class="card span-4">
+        <div class="testimonial">
+          <div class="avatar">D</div>
+          <div>
+            <p class="t-name">Dexter V.</p>
+            <p class="t-role">Junior Dev</p>
+            <p class="t-quote">“He showed me version control basics and project structure. Mas organized na ako mag‑code.”</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" class="container">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-box">
+      <div class="contact-item">
+        <span class="pill">Email</span>
+        mailto:johnmarbagan@services.comjohnmarbagan@services.com</a>
+      </div>
+      <p class="mt-8" style="color:var(--muted);">
+        I’m ready to discuss your project. Send a message and let’s build something awesome.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <div>© 2025 My Services. All rights reserved.</div>
+      <div class="mt-8">Contact: mailto:johnmarbagan@services.comjohnmarbagan@services.com</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
